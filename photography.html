@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinnoh Photography – Book a Shoot</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. DESIGN TOKENS (change colors here) ===== */
+:root{
+  --black:#0d0d0f; --ink:#17171b; --card:#1d1d22; --line:#2c2c33;
+  --gold:#d4a937; --gold-soft:#f1d98a; --text:#f3f1ea; --muted:#a29f94;
+  --green:#10b981; --green-dark:#0b7a62; --red:#f87171;
+  --head:"Cormorant SC",Georgia,serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--black);color:var(--text)}
+.wrap{max-width:480px;margin:0 auto}
+@media(min-width:900px){.wrap{max-width:1000px}.grid{grid-template-columns:repeat(2,1fr)!important}.gallery{grid-template-columns:repeat(3,1fr)!important}}
+button{font:inherit;cursor:pointer;border:0}
+h1,h2,h3{font-family:var(--head);font-weight:700}
+.gold{color:var(--gold)}
+
+/* ===== 2. HEADER ===== */
+header{position:sticky;top:0;z-index:20;background:#0d0d0fee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.logo{width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold);flex:none;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brand{flex:1;min-width:0}
+.brand b{font-family:var(--head);font-size:19px;display:block}
+.brand small{font-size:10px;color:var(--gold);letter-spacing:.08em;font-weight:600}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#b8891f);color:#1a1300;font-weight:700;padding:10px 16px;border-radius:12px;font-size:14px}
+
+/* ===== 3. HERO ===== */
+.hero{position:relative;text-align:center;padding:54px 20px 46px;
+  background:linear-gradient(180deg,#0d0d0fcc,#0d0d0f),url("hero.jpg") center/cover,var(--ink)}
+.hero .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold-soft);font-size:12px;
+  font-weight:600;letter-spacing:.1em;padding:7px 14px;border-radius:99px}
+.hero h1{font-size:46px;line-height:1.05;margin:16px 0 10px}
+.hero p{color:var(--muted);line-height:1.6;max-width:420px;margin:0 auto 22px}
+.hero .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-line{background:none;border:1px solid var(--gold);color:var(--gold-soft);font-weight:600;padding:10px 16px;border-radius:12px;font-size:14px;text-decoration:none;display:inline-block}
+a.btn-gold{text-decoration:none;display:inline-block}
+
+/* ===== 4. SECTIONS ===== */
+section{padding:34px 16px}
+.title{text-align:center;margin-bottom:20px}
+.title h2{font-size:34px}
+.title p{color:var(--muted);font-size:14px;margin-top:4px}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gallery button{aspect-ratio:1;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#25252c,#15151a);border:1px solid var(--line);padding:0}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+#lb{position:fixed;inset:0;background:#000d;z-index:60;display:none;place-items:center;padding:16px}
+#lb.open{display:grid}
+#lb img{max-width:100%;max-height:88vh;border-radius:12px}
+
+/* Package cards */
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+.pkg{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:24px;padding:20px}
+.pkg .row{display:flex;justify-content:space-between;align-items:center}
+.pill{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--gold-soft);border:1px solid var(--gold);padding:5px 10px;border-radius:99px}
+.pkg h3{font-size:28px;margin:12px 0 6px}
+.pkg .desc{color:var(--muted);font-size:14px;line-height:1.5}
+.price{font-family:var(--head);font-size:42px;color:var(--gold);margin:12px 0 6px;font-weight:700}
+.price small{font-family:var(--body);font-size:13px;color:var(--muted);font-weight:500}
+.pkg ul{list-style:none;border-top:1px solid var(--line);padding-top:12px;margin:8px 0 18px}
+.pkg li{margin:8px 0;font-size:15px}
+.pkg li::before{content:"✓";color:var(--gold);font-weight:700;margin-right:10px}
+.pkg .btn-gold{width:100%;padding:15px;font-size:15px}
+
+footer{border-top:1px solid var(--line);text-align:center;padding:28px 16px 40px;color:var(--muted);font-size:14px;line-height:1.9}
+footer a{color:var(--gold-soft);text-decoration:none;font-weight:600}
+
+/* ===== 5. BOOKING SHEET ===== */
+.modal{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{background:#fff;color:#1f2937;width:100%;max-width:480px;max-height:93vh;overflow-y:auto;
+  border-radius:28px 28px 0 0;padding:20px;border-top:6px solid var(--gold);animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h2{font-size:32px;color:#111;margin:8px 0 2px}
+.sheet .sd{color:#6b7280;font-size:14px}
+.close{float:right;background:none;font-size:28px;color:#6b7280}
+.sheet label.l{display:block;font-weight:700;font-size:12px;letter-spacing:.05em;margin:14px 0 6px}
+.sheet input[type=text],.sheet input[type=tel],.sheet input[type=email],.sheet input[type=date],.sheet input[type=time]{
+  width:100%;padding:14px;border-radius:14px;border:1px solid #e5e7eb;background:#f9fafb;font:inherit;font-size:16px}
+.sheet input:focus{outline:3px solid #d4a93755;border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.addons{border:1px solid #fde68a;background:#fffbeb;border-radius:16px;padding:6px 14px;margin-top:6px}
+.addon{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:15px;border-bottom:1px solid #fef3c7}
+.addon:last-child{border:0}
+.addon input{width:20px;height:20px;accent-color:#b8891f;flex:none}
+.addon span:last-child{margin-left:auto;font-weight:700;font-family:var(--mono);font-size:14px}
+.pay{display:flex;gap:8px;margin-top:6px}
+.pay label{flex:1;border:2px solid #e5e7eb;border-radius:14px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;text-align:center}
+.pay input{display:none}
+.pay input:checked + span{color:#0b7a62}
+.pay label:has(input:checked){border-color:var(--green);background:#ecfdf5}
+.pay small{display:block;font-weight:500;color:#6b7280;margin-top:2px}
+.step1{background:linear-gradient(135deg,#0d9373,#0b6f5c);color:#fff;border-radius:20px;padding:16px;margin-top:16px}
+.step1 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.step1 .lbl{background:#ffffff26;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700}
+.step1 .amt{color:#fde68a;font-family:var(--mono);font-weight:700}
+.till{display:inline-block;background:#064e3b;border-radius:10px;padding:6px 12px;font-family:var(--mono);font-size:22px;font-weight:700;margin:0 6px}
+.step1 .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.step1 a,.step1 button{background:#064e3b;color:#fde68a;text-decoration:none;padding:9px 12px;border-radius:12px;font-weight:700;font-size:13px}
+.step1 button.copy{background:#fff;color:#0b7a62}
+.step2{background:#ecfdf5;border:2px solid #6ee7b7;border-radius:20px;padding:14px;margin-top:14px}
+.step2 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;font-size:13px;color:#064e3b}
+.step2 .top button{background:#0b7a62;color:#fff;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700}
+.step2 input{border:2px solid var(--green)!important;font-family:var(--mono)!important;text-transform:uppercase}
+.sum{border-top:1px solid #eee;margin-top:16px;padding-top:12px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;margin:6px 0;color:#4b5563}
+.sum .big{font-weight:700;color:#111;font-size:15px;align-items:center}
+.sum .big b{font-family:var(--mono);font-size:26px;color:#0b7a62}
+.confirm{width:100%;margin-top:14px;padding:17px;border-radius:16px;color:#1a1300;font-weight:700;font-size:16px;
+  background:linear-gradient(135deg,var(--gold),#b8891f);box-shadow:0 8px 18px #0003}
+.msg{margin-top:12px;font-size:14px;font-weight:600;text-align:center;color:#dc2626}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap in">
+  <div class="logo" id="logo">📷</div>
+  <div class="brand"><b id="bizName"></b><small id="bizTag"></small></div>
+  <button class="btn-gold" id="bookTop" type="button">Book Now</button>
+</div></header>
+
+<div class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <span class="tag" id="heroTag"></span>
+    <h1 id="heroTitle"></h1>
+    <p id="heroText"></p>
+    <div class="btns">
+      <a class="btn-gold" href="#packages">View Packages</a>
+      <a class="btn-line" id="waHero" href="#" target="_blank" rel="noopener">WhatsApp Me</a>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="title"><h2>Portfolio</h2><p>Tap a photo to enlarge</p></div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages">
+    <div class="title"><h2>Packages</h2><p>Choose a service, pay by M-Pesa and your date is reserved.</p></div>
+    <div class="grid" id="pkgGrid"></div>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<div id="lb" role="dialog" aria-label="Photo viewer"><img alt=""></div>
+
+<!-- BOOKING SHEET -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="sheet">
+    <button class="close" id="closeBtn" aria-label="Close">×</button>
+    <span class="pill" style="color:#8a6a10">BOOK YOUR SHOOT</span>
+    <h2 id="sTitle"></h2>
+    <p class="sd" id="sDesc"></p>
+
+    <div class="two">
+      <div><label class="l" for="date">DATE</label><input id="date" type="date"></div>
+      <div><label class="l" for="time">TIME</label><input id="time" type="time"></div>
+    </div>
+    <label class="l" for="loc">LOCATION / VENUE</label>
+    <input id="loc" type="text" placeholder="e.g. Karatina Town, Nyeri">
+
+    <label class="l">ADD-ONS (OPTIONAL)</label>
+    <div class="addons" id="addons"></div>
+
+    <label class="l">HOW MUCH WILL YOU PAY NOW?</label>
+    <div class="pay">
+      <label><input type="radio" name="pay" value="deposit" checked><span>Deposit</span><small id="depLbl"></small></label>
+      <label><input type="radio" name="pay" value="full"><span>Full amount</span><small id="fullLbl"></small></label>
+    </div>
+
+    <div class="step1">
+      <div class="top"><span class="lbl">STEP 1 • SEND PAYMENT</span><span class="amt">KES <span class="nowAmt">0</span></span></div>
+      <div>Send KES <b class="nowAmt" style="color:#fde68a">0</b> to <span id="tillType"></span>: <span class="till" id="till"></span></div>
+      <div class="acts">
+        <a href="tel:*334%23">📞 Dial *334#</a>
+        <button class="copy" id="copyTill" type="button">Copy number</button>
+      </div>
+    </div>
+
+    <div class="step2">
+      <div class="top"><span>STEP 2 • M-PESA CONFIRMATION CODE</span><button type="button" id="pasteBtn">Paste SMS</button></div>
+      <input id="code" type="text" placeholder="E.g. UJ03849KGK (or paste full SMS)" autocomplete="off">
+    </div>
+
+    <label class="l" for="name">FULL NAME</label>
+    <input id="name" type="text" placeholder="e.g. Jane Waweru" autocomplete="name">
+    <label class="l" for="phone">PHONE NUMBER</label>
+    <input id="phone" type="tel" placeholder="0712 345 678" autocomplete="tel">
+    <label class="l" for="email">EMAIL ADDRESS</label>
+    <input id="email" type="email" placeholder="e.g. jane@gmail.com" autocomplete="email">
+
+    <div class="sum">
+      <div><span>Package</span><span id="sPkg">0</span></div>
+      <div><span>Add-ons</span><span id="sAdd">0</span></div>
+      <div><span>Total</span><span id="sTot">0</span></div>
+      <div><span>Balance on the day</span><span id="sBal">0</span></div>
+      <div class="big"><span>PAY NOW:</span><b id="sNow">KSh 0</b></div>
+    </div>
+    <button class="confirm" id="confirm" type="button">✔ Confirm Booking on WhatsApp</button>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   CONFIG – EDIT EVERYTHING HERE. No need to touch the rest.
+   ========================================================= */
+const CONFIG = {
+  business: "Vinnoh Photography",
+  tagline: "PORTRAITS • WEDDINGS • EVENTS",
+  location: "Kenya",                       // town / county shown in the footer
+  heroTag: "BOOK YOUR SHOOT ONLINE",
+  heroTitle: "Moments Worth Keeping",
+  heroText: "Professional photography for portraits, weddings, graduations and events. Pick a package, pay by M-Pesa and your date is secured.",
+
+  whatsapp: "254793851189",                // international format, no + or spaces
+  instagram: "https://www.instagram.com/vinnoh_photography?avpt=NzAxYmxjNWpxa2g3",
+  hours: "Mon–Sat, 8:00 AM – 6:00 PM",
+
+  paymentType: "Pochi La Biashara",           // or "Paybill"
+  till: "0793851189",                         // your till / paybill number
+  depositPercent: 30,                      // deposit that reserves the date
+
+  // Photos in the "images" folder: images/1.jpg, images/2.jpg ... Add or remove names freely.
+  gallery: ["images/1.jpg","images/2.jpg","images/8.jpg","images/5.jpg","images/10.jpg","images/6.jpg",],
+
+  // To add a package, copy one block. tag is the small label on the card.
+  packages: [
+    { id:"portrait",   tag:"POPULAR",  name:"Portrait Session",  price:3000,  desc:"Studio or outdoor portraits for individuals and couples.",
+      perks:["1 hour shoot","10 edited photos","Online gallery"] },
+    { id:"wedding",    tag:"PREMIUM",  name:"Wedding Coverage",  price:35000, desc:"Full-day coverage from preparation to reception.",
+      perks:["8 hours coverage","300+ edited photos","Printed album"] },
+    { id:"event",      tag:"EVENTS",   name:"Event Coverage",    price:12000, desc:"Birthdays, concerts, corporate and church events.",
+      perks:["4 hours coverage","100 edited photos","48-hour delivery"] },
+    { id:"graduation", tag:"STUDENTS", name:"Graduation Shoot",  price:2500,  desc:"Cap-and-gown portraits and group shots.",
+      perks:["45 minutes","8 edited photos","Online gallery"] }
+  ],
+
+  addons: [
+    { id:"hour",  name:"Extra hour",         price:2000 },
+    { id:"print", name:"Prints (10 × 6x8)",  price:1500 },
+    { id:"rush",  name:"Rush editing (24h)", price:1000 }
+  ]
+};
+
+/* ========== helpers ========== */
+const $ = id => document.getElementById(id);
+const kes = n => "KSh " + Math.round(n).toLocaleString();
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+let current = null;
+
+/* ========== build the page from CONFIG ========== */
+document.title = CONFIG.business + " – Book a Shoot";
+$("bizName").textContent = CONFIG.business;
+$("bizTag").textContent = CONFIG.tagline;
+$("heroTag").textContent = CONFIG.heroTag;
+$("heroTitle").textContent = CONFIG.heroTitle;
+$("heroText").textContent = CONFIG.heroText;
+$("waHero").href = "https://wa.me/" + CONFIG.whatsapp;
+$("till").textContent = CONFIG.till;
+$("tillType").textContent = CONFIG.paymentType;
+$("depLbl").textContent = CONFIG.depositPercent + "% to reserve";
+$("fullLbl").textContent = "No balance later";
+
+// Logo: swap the emoji for your image. Put logo.png in the same folder.
+const logoImg = new Image(); logoImg.alt = "";
+logoImg.onload = () => { $("logo").textContent = ""; $("logo").appendChild(logoImg); };
+logoImg.src = "logo.png";
+
+// Gallery
+CONFIG.gallery.forEach(src => {
+  const b = el("button"); b.type = "button"; b.setAttribute("aria-label", "Open photo");
+  const i = new Image(); i.src = src; i.alt = "Portfolio photo"; i.loading = "lazy";
+  i.onerror = () => i.remove();
+  b.appendChild(i);
+  b.onclick = () => { if (!i.isConnected) return; $("lb").querySelector("img").src = src; $("lb").classList.add("open"); };
+  $("gallery").appendChild(b);
+});
+$("lb").onclick = () => $("lb").classList.remove("open");
+
+// Package cards
+CONFIG.packages.forEach(p => {
+  const c = el("article", "pkg");
+  const row = el("div", "row"); row.append(el("span", "pill", p.tag)); c.appendChild(row);
+  c.append(el("h3", "", p.name), el("p", "desc", p.desc));
+  const pr = el("div", "price", kes(p.price) + " "); pr.appendChild(el("small", "", "/ session")); c.appendChild(pr);
+  const ul = el("ul"); p.perks.forEach(x => ul.appendChild(el("li", "", x))); c.appendChild(ul);
+  const b = el("button", "btn-gold", "Select " + p.name + " →"); b.type = "button"; b.onclick = () => openSheet(p);
+  c.appendChild(b); $("pkgGrid").appendChild(c);
+});
+$("bookTop").onclick = () => $("packages").scrollIntoView({ behavior: "smooth" });
+
+// Footer
+const f = $("footer");
+f.append("📍 " + CONFIG.location, document.createElement("br"),
+  "🕒 " + CONFIG.hours, document.createElement("br"));
+[["WhatsApp","https://wa.me/" + CONFIG.whatsapp],["Instagram",CONFIG.instagram]].forEach(([t,h],i) => {
+  const a = el("a","",t); a.href = h; a.target = "_blank"; a.rel = "noopener";
+  if (i) f.append("  •  "); f.appendChild(a);
+});
+f.append(document.createElement("br"), "© " + new Date().getFullYear() + " " + CONFIG.business);
+
+/* ========== booking sheet ========== */
+function openSheet(p){
+  current = p;
+  $("sTitle").textContent = p.name; $("sDesc").textContent = p.desc; $("msg").textContent = "";
+  $("addons").textContent = "";
+  CONFIG.addons.forEach(a => {
+    const l = el("label", "addon"), cb = document.createElement("input");
+    cb.type = "checkbox"; cb.value = a.id; cb.onchange = calc;
+    l.append(cb, el("span", "", a.name), el("span", "", "+" + kes(a.price)));
+    $("addons").appendChild(l);
+  });
+  document.querySelector('input[name="pay"][value="deposit"]').checked = true;
+  $("date").min = new Date().toISOString().slice(0, 10);
+  calc();
+  $("modal").classList.add("open"); document.body.style.overflow = "hidden";
+}
+function closeSheet(){ $("modal").classList.remove("open"); document.body.style.overflow = ""; }
+$("closeBtn").onclick = closeSheet;
+$("modal").addEventListener("click", e => { if (e.target === $("modal")) closeSheet(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSheet(); $("lb").classList.remove("open"); } });
+document.querySelectorAll('input[name="pay"]').forEach(r => r.onchange = calc);
+
+function chosenAddons(){ return CONFIG.addons.filter(a => document.querySelector('#addons input[value="' + a.id + '"]')?.checked); }
+function calc(){
+  const add = chosenAddons().reduce((s, a) => s + a.price, 0);
+  const total = current.price + add;
+  const full = document.querySelector('input[name="pay"]:checked').value === "full";
+  const now = full ? total : Math.ceil(total * CONFIG.depositPercent / 100);
+  $("sPkg").textContent = kes(current.price); $("sAdd").textContent = kes(add);
+  $("sTot").textContent = kes(total); $("sBal").textContent = kes(total - now);
+  $("sNow").textContent = kes(now);
+  document.querySelectorAll(".nowAmt").forEach(e => e.textContent = Math.round(now));
+  return { total, now, add };
+}
+
+$("copyTill").onclick = async () => {
+  try { await navigator.clipboard.writeText(CONFIG.till); $("copyTill").textContent = "Copied!"; }
+  catch { $("copyTill").textContent = CONFIG.till; }
+  setTimeout(() => $("copyTill").textContent = "Copy number", 1800);
+};
+const extractCode = t => (t.toUpperCase().match(/\b[A-Z0-9]{10}\b/) || [""])[0];
+$("code").addEventListener("input", e => { const c = extractCode(e.target.value); if (c && e.target.value.length > 10) e.target.value = c; });
+$("pasteBtn").onclick = async () => {
+  try { const t = await navigator.clipboard.readText(); $("code").value = extractCode(t) || t.trim(); }
+  catch { $("code").focus(); }
+};
+
+/* ========== confirm → pre-filled WhatsApp message ========== */
+const err = t => { $("msg").textContent = t; };
+$("confirm").onclick = () => {
+  const d = { date: $("date").value, time: $("time").value, loc: $("loc").value.trim(),
+    code: extractCode($("code").value), name: $("name").value.trim(),
+    phone: $("phone").value.replace(/\s/g, ""), email: $("email").value.trim() };
+  if (!d.date)  return err("Choose your preferred date.");
+  if (!d.time)  return err("Choose your preferred time.");
+  if (d.loc.length < 3) return err("Enter the shoot location.");
+  if (!d.code)  return err("Enter the 10-character M-Pesa code from your SMS.");
+  if (d.name.length < 3) return err("Enter your full name.");
+  if (!/^(07|01)\d{8}$/.test(d.phone)) return err("Enter a valid phone number, e.g. 0712345678.");
+  if (!/^\S+@\S+\.\S+$/.test(d.email)) return err("Enter a valid email address.");
+  err("");
+  const { total, now, add } = calc();
+  const addNames = chosenAddons().map(a => a.name).join(", ") || "None";
+  const text = [
+    "*NEW BOOKING – " + CONFIG.business + "*",
+    "Package: " + current.name + " (" + kes(current.price) + ")",
+    "Add-ons: " + addNames + (add ? " (" + kes(add) + ")" : ""),
+    "Total: " + kes(total),
+    "Paid now: " + kes(now) + " | Balance: " + kes(total - now),
+    "M-Pesa code: " + d.code,
+    "Date: " + d.date + " at " + d.time,
+    "Location: " + d.loc,
+    "Name: " + d.name, "Phone: " + d.phone, "Email: " + d.email
+  ].join("\n");
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text), "_blank");
+};
+</script>
+</body>
+</html>
